@@ -613,7 +613,7 @@ let fitScale=getFitScale();
 let minScale=Math.max(fitScale*.65,.05);
 
 const panzoom=Panzoom(elem,{
-  startScale:fitScale*1.5,
+  startScale:fitScale,
   minScale:minScale,
   maxScale:maxZoom,
   animate:true,
