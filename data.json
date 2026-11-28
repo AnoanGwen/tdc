@@ -1,0 +1,242 @@
+{
+  "0": {
+    "id": "bordeaux",
+    "title": "Bordeaux",
+    "class": "city",
+    "img": "https://www.bordeaux-gazette.com/IMG/jpg/img_3002.jpg",
+    "description": "Plus grande métropole du Sud-Ouest et port ouvert sur le monde, Bordeaux concentre négociants, industriels, ouvriers, étudiants, journalistes et vie politique. La ville profite pleinement des transformations du Second Empire et contraste avec les campagnes landaises qui commencent à ses portes. Le surnaturel y est connu, commenté et étudié, mais demeure beaucoup moins présent qu'au cœur des Landes : entre le fer, la foule et l'urbanisation, les Faës y sont très rares et les Saganas y restent anonymes.",
+    "link": "https://1019-code.tumblr.com",
+    "x": "760.05",
+    "y": "609.86"
+  },
+
+  "1": {
+    "id": "mont-de-marsan",
+    "title": "Mont-de-Marsan",
+    "class": "city",
+    "img": "https://i.ibb.co/1YP8qzjM/montdemarsan.jpg",
+    "description": "Préfecture des Landes, Mont-de-Marsan est le cœur administratif et politique du département. Fonctionnaires, magistrats, militaires, bourgeois, commerçants et propriétaires s'y croisent tandis que les décisions prises ailleurs viennent ici se transformer en arrêtés, rapports et budgets. En mai 1869, les élections législatives agitent particulièrement la ville. La magie y reste discrète : le pouvoir impérial surveille les conséquences de la Fracture et les débats sur l'assainissement, la forêt et l'avenir des Landes y prennent une dimension éminemment politique.",
+    "link": "https://1019-code.tumblr.com",
+    "x": "757.13",
+    "y": "1327.81"
+  },
+
+  "2": {
+    "id": "dax",
+    "title": "Dax",
+    "class": "city",
+    "img": "https://i.ibb.co/ST6dWQX/dax.jpg",
+    "description": "Cité thermale des bords de l'Adour, Dax accueille curistes, médecins, commerçants et voyageurs autour de ses eaux réputées. Depuis 1864, une présence autrement moins paisible s'y est installée : la Maison de Saint-Dominique, siège de l'Inquisition restaurée en France. Religieux, familiers, savants et volontaires venus de toute l'Europe catholique y côtoient les forces impériales chargées de leur prêter assistance. Entre médecine, thermalisme, traditions locales et enquêtes surnaturelles, Dax est devenue l'un des principaux carrefours de la crise.",
+    "link": "https://1019-code.tumblr.com",
+    "x": "465.25",
+    "y": "1482.50"
+  },
+
+  "3": {
+    "id": "arcachon",
+    "title": "Arcachon",
+    "class": "city",
+    "img": "https://i.ibb.co/GvQBqGXk/arcachon.png",
+    "description": "Jeune commune devenue station à la mode depuis l'arrivée du chemin de fer, Arcachon attire bourgeois, aristocrates, malades et visiteurs dans ses villas, ses hôtels et ses établissements de bains ou de jeux. La Ville d'Hiver incarne cette société nouvelle construite au milieu des pins mais contrairement aux grandes villes, le Bassin semble relativement accueillant aux visiteurs féeriques : certaines propriétés privées n'hésitent plus à adapter leurs salons pour recevoir des Faës.",
+    "link": "",
+    "x": "438.35",
+    "y": "728.15"
+  },
+
+  "4": {
+    "id": "biarritz",
+    "title": "Biarritz",
+    "class": "city",
+    "img": "https://i.ibb.co/F4KqVdQT/tr-FP86-Fn2-DI64-Sm-Bm-C5-QL27-L5x8yv4q-BDYb-CQ2s-NVGb-Ob-VMDPv-IO4q-Gq-QAisx6-Qzj-YI46e-VKg-Qn7-An-JPekc-L.jpg",
+    "description": "De village maritime, Biarritz est devenue sous le Second Empire l'une des stations les plus prestigieuses d'Europe, fréquentée par la cour impériale et les grandes fortunes. Palais, villas, bains de mer et réceptions côtoient encore pêcheurs et anciennes maisons basques. Une apparition féerique durant un séjour de l'Impératrice a contribué à faire entrer l'existence des Faës dans les conversations de toute la France.",
+    "link": "",
+    "x": "80.66",
+    "y": "1731.21"
+  },
+
+  "5": {
+    "id": "lue",
+    "title": "Lüe",
+    "class": "city",
+    "img": "https://i.ibb.co/CsBv13Fr/landes.png",
+    "description": "Petit village de la Grande Lande, Lüe se trouve au plus près de la catastrophe qui a bouleversé la région en 1861. Métairies, troupeaux, résiniers, fontaines et vieilles pratiques y côtoient désormais une réalité autrement inquiétante : dans les bois voisins se trouve la Fracture, là où la Barrière du Sidh a cédé. Les habitants ont appris à reconnaître certains chemins qu'il vaut mieux éviter et certaines heures auxquelles on ne s'attarde pas dehors. Nulle part ailleurs le monde humain et le Sidh ne semblent aussi proches.",
+    "link": "",
+    "x": "451.00",
+    "y": "1145.76"
+  },
+
+  "6": {
+    "id": "solferino",
+    "title": "Solférino",
+    "class": "city",
+    "img": "https://i.ibb.co/VrwGHR1/Solf-rino-ancien-domaine-Napol-on-III.jpg",
+    "description": "Créé autour du domaine acquis par Napoléon III, Solférino est une vitrine de la politique impériale de transformation des Landes. Assainissement, nouvelles exploitations, routes et plantations doivent démontrer qu'un territoire longtemps jugé improductif peut être modernisé. Depuis la catastrophe de 1861, cette ambition a pris une dimension beaucoup plus controversée. Employés, propriétaires, ingénieurs, ouvriers et habitants vivent au milieu d'un projet politique devenu symbole : pour les uns celui du progrès, pour les autres celui d'un bouleversement imposé au pays.",
+    "link": "",
+    "x": "614.19",
+    "y": "1115.99"
+  },
+
+  "7": {
+    "id": "zone-1",
+    "title": "Landes du Médoc",
+    "class": "location",
+    "color": "#b0845c",
+    "img": "https://i.ibb.co/jZLChTnj/RF-1984-72.jpg",
+    "description": "À l'extrémité nord des Landes de Gascogne, le Médoc landais s'étire entre Atlantique, estuaire, marais, landes et forêt en pleine transformation.",
+    "link": "",
+    "x": "576.43",
+    "y": "404.00"
+  },
+
+  "8": {
+    "id": "zone-2",
+    "title": "Landes de Bordeaux",
+    "class": "location",
+    "color": "#6a8331",
+    "img": "https://i.ibb.co/QFpXZGhw/m75-Ef-Xb1mf-Wk-IK-e-QBj-B-jl-Plo-PSLvdgkon9fo-JSw0-IUWs-8-YVaa-XFRBzg-Qo-Sny2-b-JGJDFo-R5-Rra3-1-MWQ3-NHm.jpg",
+    "description": "Aux portes de Bordeaux, les landes rencontrent brutalement l'expansion de la métropole.",
+    "link": "",
+    "x": "713.83",
+    "y": "686.09"
+  },
+
+  "9": {
+    "id": "zone-3",
+    "title": "Pays de Buch",
+    "class": "location",
+    "color": "#ada25b",
+    "img": "https://i.ibb.co/VYbywVjL/ezgif-850c455389c8ad9f.png",
+    "description": "Autour du bassin d'Arcachon et de la vallée de l'Eyre, le Pays de Buch mêle eaux, dunes, pinèdes, villages et activités maritimes.",
+    "link": "",
+    "x": "502.42",
+    "y": "644.11"
+  },
+
+  "10": {
+    "id": "zone-4",
+    "title": "Haute Lande Girondine",
+    "class": "location",
+    "color": "#a27c7c",
+    "img": "https://i.ibb.co/nMwjDRy1/tq507-TSSh-W26-JRUi7-s-Zs-Aah-No-PRjg-Ouuo-FFb-IOi-DKv-L8xls-Rmiv-B1rd-JJQfe-Op-AQsclrpvqc5y-RLGxs-R-Y.jpg",
+    "description": "Entre la Grande Lande, le Bazadais et les influences bordelaises s'étend un pays de bourgs espacés, de terres pauvres, de landes et de nouvelles plantations.",
+    "link": "",
+    "x": "880.27",
+    "y": "990.47"
+  },
+
+  "11": {
+    "id": "zone-5",
+    "title": "Grande Lande",
+    "class": "location",
+    "color": "#9bb389",
+    "img": "https://i.ibb.co/dsDKjX14/landes2.png",
+    "description": "Immense territoire de landes, de marais, de pinèdes nouvelles et d'habitats dispersés, la Grande Lande se trouve au cœur des bouleversements du siècle.",
+    "link": "",
+    "x": "728.83",
+    "y": "1032.46"
+  },
+
+  "12": {
+    "id": "zone-6",
+    "title": "Petites Landes",
+    "class": "location",
+    "color": "#ba8a6b",
+    "img": "https://i.ibb.co/LX7KkMSH/landes3.png",
+    "description": "À l'est de Mont-de-Marsan, les Petites Landes forment une transition entre le vaste pays landais et les terroirs voisins.",
+    "link": "",
+    "x": "941.74",
+    "y": "1174.90"
+  },
+
+  "13": {
+    "id": "zone-7",
+    "title": "Marensin",
+    "class": "location",
+    "color": "#8f9082",
+    "img": "https://i.ibb.co/C3vD9wpF/landes4.png",
+    "description": "Entre l'océan et l'intérieur des terres, le Marensin est un pays de forêt, d'étangs, de courants et de villages tournés autant vers les ressources landaises que vers la côte.",
+    "link": "",
+    "x": "344.92",
+    "y": "1309.84"
+  },
+
+  "14": {
+    "id": "zone-8",
+    "title": "Landes de Dax",
+    "class": "location",
+    "color": "#c6b460",
+    "img": "https://i.ibb.co/Q7GdYd5x/Dax-Landes-rives-de-l-Adour-7.jpg",
+    "description": "Autour de Dax et au nord de l'Adour, le pays mêle landes, forêts, cultures, bourgs et voies de circulation vers la côte et l'intérieur.",
+    "link": "",
+    "x": "518.91",
+    "y": "1431.29"
+  },
+
+  "15": {
+    "id": "zone-9",
+    "title": "Pays de Born",
+    "class": "location",
+    "color": "#c1a86d",
+    "img": "https://i.ibb.co/RkMh0s5d/landes5.png",
+    "description": "Le Pays de Born s'étire derrière les dunes atlantiques, entre grands étangs, forêt, marais et villages dispersés.",
+    "link": "",
+    "x": "433.59",
+    "y": "1055.40"
+  },
+
+  "16": {
+    "id": "zone-10",
+    "title": "Maremme",
+    "class": "location",
+    "color": "#cc8e69",
+    "img": "https://i.ibb.co/zWkcFsDz/large.jpg",
+    "description": "Au sud du Marensin, la Maremne regarde vers l'Adour, Bayonne et l'océan.",
+    "link": "",
+    "x": "349.30",
+    "y": "1530.46"
+  },
+
+  "17": {
+    "id": "tribunal",
+    "title": "Lanaboc Gaueca",
+    "class": "special-interest",
+    "img": "https://i.ibb.co/whzwTr37/263a5bd3c8886289af461fb7d0fb7898.gif",
+    "description": "Dissimulé loin des routes ordinaires, Lanaboc Gaueca est l'ancien lieu de réunion du Grand Tribunal des Landes de Gascogne.",
+    "link": "",
+    "x": "320.22",
+    "y": "1389.00"
+  },
+
+  "18": {
+    "id": "morcenx",
+    "title": "Morcenx",
+    "class": "city",
+    "img": "https://i.ibb.co/39cpgJY4/morcenx.png",
+    "description": "Morcenx incarne les Landes nouvelles : l'arrivée du chemin de fer a déplacé l'activité vers la gare et attire ouvriers, employés, ingénieurs, négociants et entrepreneurs au milieu d'un territoire bouleversé par les plantations et l'exploitation forestière.",
+    "link": "",
+    "x": "540.94",
+    "y": "1211.46"
+  },
+
+  "19": {
+    "id": "cap-breton",
+    "title": "Cap Breton",
+    "class": "city",
+    "img": "https://i.ibb.co/DP81RZ02/k-Sgf-R3v50k-ZOu-FRluo6ya2-Ww-664haip-Ca-Nha-10-Cx-Ceo-ZXMSZapyy-Re-T3m-J7u-Az-NKQUOej2cjs-Hd-Z6r-AKv.jpg",
+    "description": "Port de la côte landaise, Capbreton vit au rythme de l'océan, de la pêche et des échanges qui remontent ou descendent le littoral.",
+    "link": "",
+    "x": "260.28",
+    "y": "1531.66"
+  },
+
+  "20": {
+    "id": "test-interet",
+    "title": "Lieu d'intérêt — test",
+    "class": "interest",
+    "img": "",
+    "description": "Ceci est un point d'intérêt de test placé au centre exact de la carte.",
+    "link": "",
+    "x": "585",
+    "y": "867.5"
+  }
+}

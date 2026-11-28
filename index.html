@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Titre de la carte</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/@panzoom/panzoom@4.5.1/dist/panzoom.min.js"></script>
+    <style>
+	
+	:root{
+  --widthMap:1170px;
+  --heightMap:1735px;
+  --boxShadow:0 4px 6px #00000050;
+
+  --backgroundLoader:#292332;
+  --gradientLoader:linear-gradient(to right,var(--dotsDarkColor),var(--dotsLightColor));
+  --textLoader:#FFFFFF;
+  --dotsDarkColor:#9880ff;
+  --dotsLightColor:#ebe6ff;
+
+  --markerColor:#FFFFFF;
+
+  --tooltipBackground:#000000dd;
+  --tooltipBorder:#FFFFFF;
+  --tooltipText:#FFFFFF;
+
+  --closeButton:#000000;
+  --modalBackground:#FFFFFF;
+  --backdropBackground:rgba(0,0,0,.8);
+
+  --coordBackground:#000000;
+  --coordText:#FFFFFF;
+
+  --aColor:#0043ff;
+  --aHoverColor:#b400ff;
+
+  --mapBackground:#171713;
+  --mapBorder:#ded4b8;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+}
+
+body{
+  position:relative;
+  font-family:sans-serif;
+  font-size:1rem;
+  background:var(--mapBackground);
+}
+
+#loader-container{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+  background-color:var(--backgroundLoader);
+  cursor:grab;
+}
+
+#container{
+  overflow:hidden;
+  position:relative;
+  width:100vw;
+  height:100vh;
+  background:var(--mapBackground);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.controls{
+  position:absolute;
+  top:1em;
+  left:1em;
+  z-index:30;
+  display:flex;
+  flex-direction:column;
+  gap:.5em;
+}
+
+.controls button{
+  font-size:1.5em;
+  width:40px;
+  height:40px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:4px;
+  background:rgba(15,15,13,.92);
+  color:#FFF;
+  cursor:pointer;
+}
+
+.controls button:hover{
+  background:rgba(45,45,40,.98);
+}
+
+#map-container{
+  width:var(--widthMap);
+  height:var(--heightMap);
+  position:relative;
+  flex:0 0 auto;
+  box-sizing:content-box;
+  border:8px solid var(--mapBorder);
+  outline:1px solid rgba(0,0,0,.45);
+  box-shadow:0 12px 40px rgba(0,0,0,.45);
+  cursor:grab!important;
+  user-select:none;
+  touch-action:none;
+}
+
+#map-container:active:hover{
+  cursor:grabbing!important;
+}
+
+#map-container>img{
+  display:block;
+  width:var(--widthMap);
+  height:var(--heightMap);
+  max-width:none;
+  user-select:none;
+  pointer-events:none;
+}
+
+progress{
+  border-radius:60px;
+  border:0;
+  overflow:hidden;
+  height:7px;
+  width:25%;
+  min-width:150px;
+  -moz-appearance:none;
+  appearance:none;
+}
+
+progress[value]::-webkit-progress-value{
+  background:var(--gradientLoader)!important;
+}
+
+progress::-webkit-progress-bar,
+progress{
+  background:rgba(0,0,0,.075);
+}
+
+progress::-webkit-progress-value,
+progress::-moz-progress-bar{
+  background:var(--gradientLoader)!important;
+}
+
+.loader-txt{
+  margin:1em 0;
+  color:var(--textLoader);
+}
+
+.dot-flashing{
+  position:relative;
+  width:10px;
+  height:10px;
+  border-radius:5px;
+  background-color:var(--dotsDarkColor);
+  color:var(--dotsDarkColor);
+  animation:dotFlashing 1s infinite linear alternate;
+  animation-delay:.5s;
+  display:inline-block;
+  margin-left:25px;
+}
+
+.dot-flashing::before,
+.dot-flashing::after{
+  content:'';
+  position:absolute;
+  top:0;
+  display:inline-block;
+  width:10px;
+  height:10px;
+  border-radius:5px;
+  background-color:var(--dotsDarkColor);
+}
+
+.dot-flashing::before{
+  left:-15px;
+  animation:dotFlashing 1s infinite alternate;
+}
+
+.dot-flashing::after{
+  left:15px;
+  animation:dotFlashing 1s infinite alternate;
+  animation-delay:1s;
+}
+
+/* PINS RÉGIONS */
+
+.pin{
+  --pin-color:var(--markerColor);
+  position:absolute;
+  z-index:10;
+  width:38px;
+  height:48px;
+  padding:0;
+  border:0;
+  background:none;
+  cursor:pointer;
+  transform:translate(-50%,-100%);
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.42));
+}
+
+.pin::before{
+  content:'';
+  position:absolute;
+  width:33px;
+  height:33px;
+  left:2.5px;
+  top:3px;
+  background:var(--pin-color);
+  border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  transform-origin:center;
+  box-sizing:border-box;
+}
+
+.pin.colored-pin::before{
+  border:1px solid rgba(53,43,34,.62);
+}
+
+.pin::after{
+  content:'';
+  position:absolute;
+  width:10px;
+  height:10px;
+  left:14px;
+  top:14px;
+  border-radius:50%;
+  background:rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.22);
+}
+
+/* PINS À ICÔNES */
+
+.pin.city,
+.pin.interest,
+.pin.special-interest{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  background:none;
+  border:0;
+  transform:translate(-50%,-50%);
+  color:var(--markerColor);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.9));
+}
+
+.pin.city::before,
+.pin.city::after,
+.pin.interest::before,
+.pin.interest::after,
+.pin.special-interest::before,
+.pin.special-interest::after{
+  display:none;
+}
+
+.pin.city i,
+.pin.interest i,
+.pin.special-interest i{
+  display:block;
+  color:inherit;
+  line-height:1;
+  pointer-events:none;
+}
+
+/* VILLES */
+
+.pin.city{
+  width:42px;
+  height:42px;
+}
+
+.pin.city i{
+  font-size:38px;
+}
+
+/* LIEUX D'INTÉRÊT */
+
+.pin.interest{
+  width:30px;
+  height:30px;
+}
+
+.pin.interest i{
+  font-size:26px;
+}
+
+/* AUTRE TYPE DE LIEUX D'INTÉRÊT */
+
+.pin.special-interest{
+  width:32px;
+  height:32px;
+}
+
+.pin.special-interest i{
+  font-size:28px;
+}
+
+/* TOOLTIP */
+
+#map-tooltip{
+  display:none;
+  position:fixed;
+  width:max-content;
+  max-width:300px;
+  background:var(--tooltipBackground);
+  padding:6px 10px;
+  border:1px solid var(--tooltipBorder);
+  color:var(--tooltipText);
+  text-transform:uppercase;
+  font-size:12px;
+  line-height:1.3;
+  font-style:normal;
+  font-weight:600;
+  z-index:1000;
+  pointer-events:none;
+  box-shadow:0 4px 10px rgba(0,0,0,.3);
+}
+
+#map-tooltip.location{
+  font-style:italic!important;
+  font-weight:500;
+}
+
+#map-tooltip.city,
+#map-tooltip.interest,
+#map-tooltip.special-interest{
+  font-style:normal!important;
+  font-weight:600;
+}
+
+#map-tooltip.visible{
+  display:block;
+}
+
+/* COORDONNÉES */
+
+.infos{
+  position:absolute;
+  right:0;
+  top:0;
+  padding:1em;
+  background:var(--coordBackground);
+  color:var(--coordText);
+  z-index:30;
+  font-variant-numeric:tabular-nums;
+}
+
+/* RÉTICULE */
+
+#crosshair{
+  position:fixed;
+  display:none;
+  width:17px;
+  height:17px;
+  z-index:20;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+
+#crosshair::before,
+#crosshair::after{
+  position:absolute;
+  content:'';
+  background:rgba(255,255,255,.9);
+  box-shadow:0 0 2px #000;
+}
+
+#crosshair::before{
+  width:17px;
+  height:1px;
+  left:0;
+  top:8px;
+}
+
+#crosshair::after{
+  width:1px;
+  height:17px;
+  left:8px;
+  top:0;
+}
+
+#crosshair.visible{
+  display:block;
+}
+
+/* MODALE */
+
+.modal{
+  max-width:700px;
+  width:70%;
+  border:0;
+  border-radius:3px;
+  overflow:initial;
+  cursor:initial;
+  background:var(--modalBackground);
+  box-shadow:var(--boxShadow);
+  padding:2em;
+  max-height:70%;
+}
+
+.modal[open]{
+  display:flex;
+  flex-direction:column;
+}
+
+.modal::backdrop{
+  background:var(--backdropBackground);
+  backdrop-filter:blur(15px);
+}
+
+.modal>*{
+  position:relative;
+  max-width:100%;
+}
+
+.modal .description{
+  overflow:auto;
+  text-align:justify;
+}
+
+.title-container{
+  margin:0 0 1em;
+}
+
+.title{
+  font-size:1.5em;
+  margin:0;
+}
+
+.modal.location .title{
+  font-style:italic;
+}
+
+.modal.city .title,
+.modal.interest .title,
+.modal.special-interest .title{
+  font-style:normal;
+}
+
+.image-modal{
+  float:left;
+  width:200px;
+  border-radius:2px;
+  margin-right:1em;
+  height:150px;
+  background-size:cover;
+  background-position:center;
+}
+
+.close{
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  position:absolute;
+  right:2em;
+  top:2em;
+  width:32px;
+  height:30px;
+  z-index:3;
+  cursor:pointer;
+}
+
+.close:before,
+.close:after{
+  content:"";
+  position:absolute;
+  top:15px;
+  left:0;
+  right:0;
+  height:1px;
+  background:var(--closeButton);
+  border-radius:1px;
+}
+
+.close:before{
+  transform:rotate(45deg);
+}
+
+.close:after{
+  transform:rotate(-45deg);
+}
+
+a:not(.credits-1019){
+  text-decoration:none;
+  color:var(--aColor);
+  font-weight:bold;
+  position:relative;
+  padding-bottom:2px;
+}
+
+a:not(.credits-1019):after{
+  content:'';
+  border-bottom:1px solid;
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+}
+
+a:not(.credits-1019):hover,
+a:not(.credits-1019):active{
+  color:var(--aHoverColor);
+}
+
+.credits-1019{
+  background:#FFF;
+  padding:.5em 1em;
+  border-radius:5px;
+  font-family:sans-serif;
+  font-weight:bold;
+  color:#000;
+}
+
+@keyframes dotFlashing{
+  0%{background-color:var(--dotsDarkColor)}
+  50%,100%{background-color:var(--dotsLightColor)}
+}
+</style>
+</head>
+
+<body><div id="container">
+  <div id="map-container"></div>
+</div><div class="infos">
+  <b>X :</b> <span id="coord-x">/</span> —
+  <b>Y :</b> <span id="coord-y">/</span>
+</div><div class="controls">
+  <button id="zoomIn">+</button>
+  <button id="zoomOut">-</button>
+</div><div id="map-tooltip"></div><div id="crosshair"></div><div id="loader-container">
+  <progress max="100" class="loader"></progress>
+  <div class="loader-txt">
+    Chargement de la carte, veuillez patienter
+    <div class="dot-flashing"></div>
+  </div>
+</div>
+
+<script>
+const url="https://tdc-test.forumactif.com/21896.js";
+const imageUrl="https://i.ibb.co/kVhZq1zc/Plan-TDC-1869.png";
+
+const MAP_WIDTH=1170;
+const MAP_HEIGHT=1735;
+const mapMargin=35;
+const maxZoom=20;
+
+const progressBar=document.querySelector('progress');
+
+Image.prototype.load=function(url){
+  const thisImg=this;
+  const xhr=new XMLHttpRequest();
+
+  xhr.open('GET',url,true);
+  xhr.responseType='arraybuffer';
+
+  xhr.onloadstart=function(){
+    progressBar.value=0;
+  };
+
+  xhr.onprogress=function(e){
+    if(e.lengthComputable){
+      progressBar.value=parseInt((e.loaded/e.total)*100);
+    }
+  };
+
+  xhr.onload=function(){
+    const blob=new Blob([this.response]);
+    thisImg.src=window.URL.createObjectURL(blob);
+  };
+
+  xhr.send();
+};
+
+const img=new Image();
+img.load(imageUrl);
+
+img.onload=()=>{
+  document.querySelector("#loader-container").style.display="none";
+};
+
+document.getElementById("map-container").appendChild(img);
+
+const buttonIn=document.querySelector('#zoomIn');
+const buttonOut=document.querySelector('#zoomOut');
+const elem=document.getElementById('map-container');
+const container=document.getElementById('container');
+
+function getFitScale(){
+  const availableWidth=container.clientWidth-mapMargin*2;
+  const availableHeight=container.clientHeight-mapMargin*2;
+
+  const widthScale=availableWidth/(MAP_WIDTH+16);
+  const heightScale=availableHeight/(MAP_HEIGHT+16);
+
+  return Math.min(widthScale,heightScale);
+}
+
+let fitScale=getFitScale();
+let minScale=Math.max(fitScale*.65,.05);
+
+const panzoom=Panzoom(elem,{
+  startScale:fitScale,
+  minScale:minScale,
+  maxScale:maxZoom,
+  animate:true,
+  duration:160
+});
+
+elem.parentElement.addEventListener('wheel',function(e){
+  e.preventDefault();
+  hideTooltip();
+  panzoom.zoomWithWheel(e,{step:.12});
+},{passive:false});
+
+buttonIn.addEventListener('click',function(){
+  hideTooltip();
+  const current=panzoom.getScale();
+  panzoom.zoom(Math.min(current*1.3,maxZoom),{animate:true});
+});
+
+buttonOut.addEventListener('click',function(){
+  hideTooltip();
+  const current=panzoom.getScale();
+  panzoom.zoom(Math.max(current/1.3,minScale),{animate:true});
+});
+
+const temp=document.createElement('div');
+
+temp.innerHTML=`<a
+  class="credits-1019"
+  target="_blank"
+  style="position:absolute;bottom:1em;right:2em;z-index:30;"
+  href="https://1019-code.tumblr.com">
+  Réalisé par .1019
+</a>`;
+
+document.body.appendChild(temp.firstChild);
+
+const tooltip=document.getElementById('map-tooltip');
+
+function cleanTitle(title){
+  const temporary=document.createElement('div');
+  temporary.innerHTML=title||'';
+  return temporary.textContent||temporary.innerText||'';
+}
+
+function showTooltip(title,event,markerClass){
+  tooltip.textContent=cleanTitle(title);
+
+  tooltip.classList.remove('location','city','interest','special-interest');
+
+  if(markerClass==='location'){
+    tooltip.classList.add('location');
+  }else if(markerClass==='city'){
+    tooltip.classList.add('city');
+  }else if(markerClass==='interest'){
+    tooltip.classList.add('interest');
+  }else if(markerClass==='special-interest'){
+    tooltip.classList.add('special-interest');
+  }
+
+  tooltip.classList.add('visible');
+  positionTooltip(event);
+}
+
+function hideTooltip(){
+  tooltip.classList.remove('visible','location','city','interest','special-interest');
+}
+
+function positionTooltip(event){
+  if(!tooltip.classList.contains('visible'))return;
+
+  const margin=12;
+  let x=event.clientX+margin;
+  let y=event.clientY+margin;
+
+  const bounds=tooltip.getBoundingClientRect();
+
+  if(x+bounds.width+margin>window.innerWidth){
+    x=event.clientX-bounds.width-margin;
+  }
+
+  if(y+bounds.height+margin>window.innerHeight){
+    y=event.clientY-bounds.height-margin;
+  }
+
+  tooltip.style.left=Math.max(margin,x)+'px';
+  tooltip.style.top=Math.max(margin,y)+'px';
+}
+
+fetch(url)
+  .then(response=>response.json())
+  .then(json=>appendData(json))
+  .catch(error=>console.log(error));
+
+function appendData(data){
+  for(const key of Object.keys(data)){
+    const json=data[key];
+    const plainTitle=cleanTitle(json.title);
+
+    const marker=document.createElement('button');
+
+    marker.type='button';
+    marker.className=`pin open-modal ${json.class||''}`;
+    marker.id=json.id;
+    marker.style.top=parseFloat(json.y)+'px';
+    marker.style.left=parseFloat(json.x)+'px';
+
+    if(json.class==='city'){
+      marker.innerHTML='<i class="bi bi-geo-alt-fill"></i>';
+    }else if(json.class==='interest'){
+      marker.innerHTML='<i class="bi bi-gender-neuter"></i>';
+    }else if(json.class==='special-interest'){
+      marker.innerHTML='<i class="bi bi-tropical-storm"></i>';
+    }
+
+    if(json.color){
+      marker.style.setProperty('--pin-color',json.color);
+      marker.classList.add('colored-pin');
+    }
+
+    marker.dataset.title=plainTitle;
+    marker.dataset.type=json.class||'';
+
+    elem.appendChild(marker);
+
+    const modal=document.createElement('dialog');
+
+    modal.className=`modal ${json.class||''}`;
+    modal.id=`modal-${json.id}`;
+
+    let modalHTML=`
+      <button class="close" type="button"></button>
+      <div class="title-container">
+        <h2 class="title"></h2>
+    `;
+
+    if(json.link){
+      modalHTML+=`<a href="${json.link}">Lien vers le lieu</a>`;
+    }
+
+    modalHTML+=`</div><div class="description">`;
+
+    if(json.img){
+      modalHTML+=`<div class="image-modal" style="background-image:url('${json.img}');"></div>`;
+    }
+
+    modalHTML+=`${json.description||''}</div>`;
+
+    modal.innerHTML=modalHTML;
+
+    modal.querySelector('.title').textContent=plainTitle;
+
+    document.body.appendChild(modal);
+
+    const closeModal=modal.querySelector('.close');
+
+    marker.addEventListener('click',function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      hideTooltip();
+      modal.showModal();
+    });
+
+    closeModal.addEventListener('click',function(){
+      modal.close();
+    });
+
+    modal.addEventListener('click',function(e){
+      const rect=modal.getBoundingClientRect();
+
+      const inside=
+        e.clientX>=rect.left &&
+        e.clientX<=rect.right &&
+        e.clientY>=rect.top &&
+        e.clientY<=rect.bottom;
+
+      if(!inside)modal.close();
+    });
+
+    marker.addEventListener('mouseenter',function(e){
+      showTooltip(marker.dataset.title,e,marker.dataset.type);
+    });
+
+    marker.addEventListener('mousemove',function(e){
+      positionTooltip(e);
+    });
+
+    marker.addEventListener('mouseleave',hideTooltip);
+  }
+}
+
+const coordX=document.getElementById('coord-x');
+const coordY=document.getElementById('coord-y');
+const crosshair=document.getElementById('crosshair');
+
+function getMapCoordinates(event){
+  const rect=elem.getBoundingClientRect();
+  const scale=panzoom.getScale();
+  const border=8*scale;
+
+  const x=(event.clientX-rect.left-border)/scale;
+  const y=(event.clientY-rect.top-border)/scale;
+
+  return{x,y};
+}
+
+function displayCoordinates(coords){
+  coordX.innerText=coords.x.toFixed(2);
+  coordY.innerText=coords.y.toFixed(2);
+}
+
+elem.addEventListener('mousemove',function(e){
+  if(e.target.closest('.pin')){
+    crosshair.classList.remove('visible');
+    return;
+  }
+
+  const coords=getMapCoordinates(e);
+
+  if(
+    coords.x>=0 &&
+    coords.x<=MAP_WIDTH &&
+    coords.y>=0 &&
+    coords.y<=MAP_HEIGHT
+  ){
+    displayCoordinates(coords);
+
+    crosshair.style.left=e.clientX+'px';
+    crosshair.style.top=e.clientY+'px';
+    crosshair.classList.add('visible');
+  }else{
+    crosshair.classList.remove('visible');
+  }
+});
+
+elem.addEventListener('click',function(e){
+  if(e.target.closest('.pin'))return;
+
+  const coords=getMapCoordinates(e);
+
+  if(
+    coords.x>=0 &&
+    coords.x<=MAP_WIDTH &&
+    coords.y>=0 &&
+    coords.y<=MAP_HEIGHT
+  ){
+    displayCoordinates(coords);
+  }
+});
+
+window.addEventListener('resize',function(){
+  hideTooltip();
+
+  const newFit=getFitScale();
+  minScale=Math.max(newFit*.65,.05);
+
+  panzoom.setOptions({
+    minScale:minScale,
+    maxScale:maxZoom
+  });
+});
+</script>
+
+</body>
+</html>
